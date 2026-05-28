@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FightBet API</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #111827;
+      padding: 20px;
+      border-bottom: 2px solid #ef4444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      color: #ef4444;
+      font-size: 28px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ef4444;
+    }
+
+    .hero {
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=1600&auto=format&fit=crop') center/cover;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      width: 60%;
+      color: #d1d5db;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 14px 28px;
+      border: none;
+      background: #ef4444;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #dc2626;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 30px;
+      color: #ef4444;
+    }
+
+    .fighters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .fighter-card {
+      background: #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.3s;
+      border: 1px solid #334155;
+    }
+
+    .fighter-card:hover {
+      transform: translateY(-5px);
+      border-color: #ef4444;
+    }
+
+    .fighter-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .fighter-info {
+      padding: 20px;
+    }
+
+    .fighter-info h3 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .fighter-info p {
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .fight-section {
+      background: #111827;
+      padding: 60px 0;
+    }
+
+    .fight-card {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-left: 6px solid #ef4444;
+    }
+
+    .fight-card h3 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .fight-card p {
+      color: #d1d5db;
+      margin-bottom: 8px;
+    }
+
+    .bet-form {
+      background: #1e293b;
+      padding: 40px;
+      border-radius: 14px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer p {
+      color: #94a3b8;
+    }
+
+    @media(max-width: 768px) {
+      .hero h2 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        width: 90%;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>FightBet API</h1>
+
+  <nav>
+    <a href="#lutadores">Lutadores</a>
+    <a href="#lutas">Lutas</a>
+    <a href="#apostar">Apostar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Plataforma de Apostas em Lutas</h2>
+
+  <p>
+    API REST desenvolvida com Spring Boot, JWT e PostgreSQL para gerenciamento
+    de lutas, lutadores e apostas esportivas.
+  </p>
+
+  <button class="btn">Começar Agora</button>
+</section>
+
+<section class="container" id="lutadores">
+  <h2 class="section-title">Lutadores em Destaque</h2>
+
+  <div class="fighters-grid">
+
+    <div class="fighter-card">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="Lutador" />
+
+      <div class="fighter-info">
+        <h3>Anderson Silva</h3>
+        <p><strong>Apelido:</strong> Spider</p>
+        <p><strong>Categoria:</strong> Peso Médio</p>
+        <p><strong>Arte:</strong> Muay Thai</p>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop" alt="Lutador" />
+
+      <div class="fighter-info">
+        <h3>José Aldo</h3>
+        <p><strong>Apelido:</strong> Scarface</p>
+        <p><strong>Categoria:</strong> Peso Pena</p>
+        <p><strong>Arte:</strong> Jiu-Jitsu</p>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <img src="https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=1200&auto=format&fit=crop" alt="Lutador" />
+
+      <div class="fighter-info">
+        <h3>Charles Oliveira</h3>
+        <p><strong>Apelido:</strong> Do Bronx</p>
+        <p><strong>Categoria:</strong> Peso Leve</p>
+        <p><strong>Arte:</strong> Jiu-Jitsu</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="fight-section" id="lutas">
+  <div class="container">
+
+    <h2 class="section-title">Próximas Lutas</h2>
+
+    <div class="fight-card">
+      <h3>Anderson Silva vs José Aldo</h3>
+      <p><strong>Data:</strong> 20/06/2026</p>
+      <p><strong>Horário:</strong> 22:00</p>
+      <button class="btn">Apostar</button>
+    </div>
+
+    <div class="fight-card">
+      <h3>Charles Oliveira vs Conor McGregor</h3>
+      <p><strong>Data:</strong> 22/06/2026</p>
+      <p><strong>Horário:</strong> 21:30</p>
+      <button class="btn">Apostar</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="apostar">
+  <h2 class="section-title">Realizar Aposta</h2>
+
+  <form class="bet-form">
+
+    <div class="form-group">
+      <label>Nome do Apostador</label>
+      <input type="text" placeholder="Digite seu nome" />
+    </div>
+
+    <div class="form-group">
+      <label>Luta</label>
+
+      <select>
+        <option>Anderson Silva vs José Aldo</option>
+        <option>Charles Oliveira vs Conor McGregor</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Lutador Escolhido</label>
+
+      <select>
+        <option>Anderson Silva</option>
+        <option>José Aldo</option>
+        <option>Charles Oliveira</option>
+        <option>Conor McGregor</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Valor da Aposta</label>
+      <input type="number" placeholder="R$ 100" />
+    </div>
+
+    <button type="submit" class="btn">Confirmar Aposta</button>
+
+  </form>
+</section>
+
+<footer>
+  <p>
+    FightBet API • Projeto Didático com Spring Boot, JWT e PostgreSQL
+  </p>
+</footer>
+
+</body>
+</html>
